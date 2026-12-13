@@ -1,0 +1,7 @@
+---
+- name: Test connectivity and install packages
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ping hosts
+      ansible.builtin.ping:

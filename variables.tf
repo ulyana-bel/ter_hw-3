@@ -127,7 +127,7 @@ variable "vm_preemptible" {
 
 variable "vm_nat" {
   type        = bool
-  default     = true
+  default     = false
   description = "Enable NAT for all VMs"
 }
 

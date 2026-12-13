@@ -6,3 +6,22 @@ resource "local_file" "hosts_cfg" {
   })
   filename = "${abspath(path.module)}/hosts.cfg"
 }
+
+resource "null_resource" "web_hosts_provision" {
+  depends_on = [
+    yandex_compute_instance.web,
+    yandex_compute_instance.db,
+    yandex_compute_instance.storage,
+    local_file.hosts_cfg
+  ]
+
+  provisioner "local-exec" {
+    command     = "export ANSIBLE_HOST_KEY_CHECKING=False; ansible-playbook -i ${abspath(path.module)}/hosts.cfg ${abspath(path.module)}/test.yml"
+    on_failure  = continue
+    environment = { ANSIBLE_HOST_KEY_CHECKING = "False" }
+  }
+
+  triggers = {
+    always_run = "${timestamp()}"
+  }
+}
